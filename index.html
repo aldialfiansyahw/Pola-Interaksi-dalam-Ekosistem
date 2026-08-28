@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Speech-to-Text Perubahan Lingkungan - Media Pembelajaran Biologi Inklusif</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7f5;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+        .header {
+            background: linear-gradient(135deg, #7c3aed, #6d28d9);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        /* =========================
+           CONTAINER & CARD
+        ========================= */
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            color: #6d28d9;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        /* =========================
+           VIDEO CONTAINER
+        ========================= */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            background: #222;
+            margin-bottom: 20px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+        .youtube-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #ef3030;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 25px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .youtube-button:hover {
+            background: #d52626;
+            transform: translateY(-2px);
+        }
+
+        .transcript-button {
+            display: block;
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 12px;
+            background: #6d28d9;
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 25px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .transcript-button:hover {
+            background: #5b21b6;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           AKSESIBILITAS
+        ========================= */
+        .accessibility {
+            background: #fff8dc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 6px solid #f59e0b;
+        }
+
+        .accessibility h3 {
+            margin-top: 0;
+            color: #4c1d95;
+            font-size: 22px;
+        }
+
+        .accessibility p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .accessibility p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* =========================
+           TRANSKRIP & INTI PEMBELAJARAN
+        ========================= */
+        .transcript-section {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .transcript-section h2 {
+            color: #6d28d9;
+            margin-bottom: 20px;
+        }
+
+        .transcript {
+            background: #f5f3ff;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #6d28d9;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .transcript p {
+            margin-top: 0;
+            margin-bottom: 22px;
+            text-align: justify;
+        }
+
+        .transcript p:last-child {
+            margin-bottom: 0;
+        }
+
+        .core {
+            margin-top: 30px;
+            padding: 28px;
+            background: #f3e8ff;
+            border-left: 6px solid #7c3aed;
+            border-radius: 15px;
+            line-height: 1.8;
+        }
+
+        .core h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #4c1d95;
+            font-size: 23px;
+        }
+
+        .core ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .core li {
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .core li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 0 12px;
+                margin-top: 20px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .transcript, .accessibility, .core {
+                padding: 20px;
+            }
+
+            .transcript p, .accessibility p, .core li {
+                font-size: 16px;
+            }
+
+            .transcript-button, .youtube-button {
+                font-size: 16px;
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🤖 AI Speech-to-Text Ekosistem</h1>
+        <p>Media Pembelajaran Biologi Inklusif - Pola Interaksi dalam Ekosistem</p>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <div class="card">
+
+            <!-- VIDEO PEMBELAJARAN -->
+            <h2>🎬 Video Pembelajaran: Pola Interaksi dalam Ekosistem</h2>
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube.com/embed/pjOh21GoFkw" 
+                    title="POLA INTERAKSI DALAM EKOSISTEM"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- TOMBOL BUKA YOUTUBE -->
+            <a class="youtube-button" href="https://youtu.be/pjOh21GoFkw" target="_blank" rel="noopener noreferrer">
+                ▶ Buka Video Langsung di YouTube
+            </a>
+
+            <!-- FITUR AKSESIBILITAS -->
+            <div class="accessibility">
+                <h3>♿ Fitur Aksesibilitas untuk Siswa Tunarungu</h3>
+                <p>
+                    Video pembelajaran dilengkapi dengan transkrip teks untuk membantu siswa tunarungu memahami informasi penting yang disampaikan dalam video.
+                </p>
+                <p>
+                    Klik tombol <strong>"♿ Tampilkan Transkrip"</strong> untuk membaca informasi utama dari video dalam bentuk teks.
+                </p>
+            </div>
+
+            <!-- TOMBOL TRANSKRIP -->
+            <button class="transcript-button" onclick="toggleTranscript()">
+                ♿ Tampilkan Transkrip
+            </button>
+
+            <!-- BAGIAN TRANSKRIP & INTI PEMBELAJARAN -->
+            <div class="transcript-section" id="transcript">
+
+                <h2>📄 Transkrip Video: Analisis Pola Interaksi & Keseimbangan Ekosistem</h2>
+
+                <div class="transcript">
+                    <p>
+                        Interaksi makan dan dimakan di alam liar sering kali terlihat "kejam" atau "sadis". Namun, hal ini bukanlah bentuk kejahatan, melainkan peran alami (Hukum Rimba) yang harus dijalankan oleh setiap organisme untuk menjaga kestabilan alam. Di alam tidak ada organisme yang dapat hidup sendiri; semua saling membutuhkan sehingga tercipta pola interaksi.
+                    </p>
+                    <p>
+                        <strong>1. Interaksi antar Komponen Biotik (Simbiosis):</strong><br>
+                        Hubungan erat dan khas antara dua organisme berbeda spesies disebut simbiosis. Simbiosis terbagi menjadi tiga jenis utama:
+                        <ul>
+                            <li><strong>Simbiosis Mutualisme:</strong> Hubungan yang saling menguntungkan kedua belah pihak (untung + untung).</li>
+                            <li><strong>Simbiosis Komensalisme:</strong> Hubungan yang menguntungkan satu pihak, sedangkan pihak lain tidak dirugikan maupun diuntungkan (untung + netral).</li>
+                            <li><strong>Simbiosis Parasitisme:</strong> Hubungan yang menguntungkan satu pihak (parasit) dan merugikan pihak lainnya (inang) (untung + rugi).</li>
+                        </ul>
+                    </p>
+                    <p>
+                        <strong>2. Interaksi Antara Komponen Biotik dan Abiotik:</strong><br>
+                        Komponen abiotik (suhu, air, tanah, cahaya) menentukan jenis makhluk hidup yang dapat bertahan di suatu wilayah. Sebaliknya, aktivitas komponen biotik juga mempengaruhi kondisi abiotik sekitarnya. Ekosistem secara alami berada dalam kondisi seimbang, namun dapat terganggu oleh bencana alam maupun aktivitas manusia.
+                    </p>
+                    <p>
+                        <strong>3. Bentuk Interaksi Regulasi Populasi (Predasi & Kompetisi):</strong><br>
+                        Selain simbiosis, kestabilan populasi dijaga melalui:
+                        <ul>
+                            <li><strong>Predasi:</strong> Interaksi makan dan dimakan antara pemangsa (predator) dan mangsa yang berfungsi sebagai mekanisme kontrol jumlah populasi.</li>
+                            <li><strong>Kompetisi:</strong> Persaingan antarorganisme (baik sesama maupun antarspesies) dalam memperebutkan sumber daya yang terbatas, seperti makanan atau wilayah hidup.</li>
+                        </ul>
+                    </p>
+                    <p>
+                        <strong>4. Aliran Energi, Rantai Makanan, dan Piramida Ekologi:</strong><br>
+                        Peristiwa makan dan dimakan secara lurus membentuk <em>rantai makanan</em> (Produsen → Konsumen I → Konsumen II → Konsumen Puncak → Pengurai/Dekomposer). Gabungan dari beberapa rantai makanan yang saling berhubungan membentuk <em>jaring-jaring makanan</em>.
+                    </p>
+                    <p>
+                        Jika digambarkan berdasarkan perpindahan energi dan jumlah populasinya, terbentuk <em>piramida makanan</em>. Pada ekosistem yang seimbang, jumlah produsen selalu paling besar (berada di dasar piramida) dan semakin berkurang pada tingkat konsumen di atasnya karena adanya penyusutan energi di setiap tingkatan trofik.
+                    </p>
+                    <p>
+                        <strong>5. Pengelompokan Ekosistem:</strong><br>
+                        Berdasarkan proses terbentuknya, ekosistem dibedakan menjadi dua:
+                        <ul>
+                            <li><strong>Ekosistem Alami:</strong> Terbentuk secara alami tanpa campur tangan manusia (contoh: laut, hutan, sungai, gurun).</li>
+                            <li><strong>Ekosistem Buatan:</strong> Sengaja diciptakan oleh manusia untuk memenuhi kebutuhan tertentu (contoh: waduk, kolam, akuarium, sawah).</li>
+                        </ul>
+                    </p>
+                </div>
+
+                <!-- INTI PEMBELAJARAN -->
+                <div class="core">
+                    <h3>💡 Inti Pembelajaran</h3>
+                    <ul>
+                        <li><strong>Hakekat Interaksi & Keseimbangan:</strong> Interaksi antarmakhluk hidup (seperti predasi) bukan bentuk "kejahatan", melainkan mekanisme alami untuk mengendalikan populasi agar ekosistem tetap seimbang [00:00:14, 00:04:34, 00:07:26].</li>
+                        <li><strong>Pola Simbiosis (Interaksi Biotik-Biotik):</strong>
+                            <ul>
+                                <li><strong>Mutualisme:</strong> Kedua pihak saling menguntungkan [00:02:15].</li>
+                                <li><strong>Komensalisme:</strong> Satu pihak beruntung, pihak lain tidak terpengaruh [00:02:27].</li>
+                                <li><strong>Parasitisme:</strong> Satu pihak beruntung, pihak lain dirugikan [00:02:35].</li>
+                            </ul>
+                        </li>
+                        <li><strong>Predasi dan Kompetisi:</strong> Predasi berfungsi menjaga batas populasi mangsa, sedangkan kompetisi terjadi saat organisme bersaing memperebutkan sumber daya yang sama [00:04:04, 00:04:19].</li>
+                        <li><strong>Struktur Rantai, Jaring-Jaring, dan Piramida Makanan:</strong>
+                            <ul>
+                                <li><strong>Rantai Makanan:</strong> Jalur makan-dimakan searah dari produsen hingga pengurai [00:04:54, 00:05:25].</li>
+                                <li><strong>Jaring-Jaring Makanan:</strong> Kumpulan dari beberapa rantai makanan yang saling berhubungan di alam [00:05:31, 00:05:57].</li>
+                                <li><strong>Piramida Makanan:</strong> Gambaran penurunan energi dan jumlah populasi dari trofik bawah ke atas (produsen selalu paling banyak) [00:06:03, 00:06:42].</li>
+                            </ul>
+                        </li>
+                        <li><strong>Klasifikasi Ekosistem:</strong> Dibedakan menjadi <em>Ekosistem Alami</em> (hutan, laut, sungai) dan <em>Ekosistem Buatan</em> (waduk, kolam, akuarium) [00:06:48, 00:07:22].</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        AI Speech-to-Text Ekosistem<br>
+        Media Pembelajaran Biologi Inklusif
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function toggleTranscript() {
+            const transcript = document.getElementById("transcript");
+            const button = document.querySelector(".transcript-button");
+
+            if (transcript.style.display === "none" || transcript.style.display === "") {
+                transcript.style.display = "block";
+                button.innerHTML = "🔽 Sembunyikan Transkrip";
+                transcript.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            } else {
+                transcript.style.display = "none";
+                button.innerHTML = "♿ Tampilkan Transkrip";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
